@@ -1,0 +1,44 @@
+python main.py --config configs/baseline.yaml --dataset hotell
+# 这里由于代码问题可能要多写一个无关字符
+
+1.修改process_data.py大概103行处的文件名：for desired_source in ['shenzhen']: #beijing
+先运行process_data.py
+
+2.修改baseline中训练测试参数“eval_mode: False”——训练阶段
+python main.py --config configs/baseline.yaml --dataset beijingl
+
+python main.py --config configs/baseline.yaml --dataset shenzhenl
+
+
+3.预测步长等等在mid.py里面修改：（138行）
+min_ht=84, max_ht=self.hyperparams['maximum_history_length'], min_ft=12,
+max_ft=12, hyperparams=self.hyperparams)
+rm result.csv
+ls result.csv
+
+4.反归一化文件路径在trajectory_utils.py（31行）
+    # 根据数据类别确定归一化信息文件路径
+    if data_class == 'test':
+        norm_info_path = os.path.join(parent_dir, "processed_data_noise", "beijing_test_norm_info.pkl")
+    elif data_class == 'val':
+        norm_info_path = os.path.join(parent_dir, "processed_data_noise", "beijing_val_norm_info.pkl")
+    elif data_class == 'train':
+        norm_info_path = os.path.join(parent_dir, "processed_data_noise", "beijing_train_norm_info.pkl")
+    else:
+        raise ValueError(f"Unknown data class: {data_class}")
+
+
+pip install dill tensorboardX pandas scipy ncls orjson PyYAML easydict
+
+5.服务器解释器常见位置：
+/root/miniconda3/bin/python
+
+
+6.远程下载命令行
+scp -P 35479 root@connect.bjb1.seetacloud.com:/tmp/pycharm_project_280/result.csv D:\
+
+scp -P 35479 -r root@connect.bjb1.seetacloud.com:/tmp/pycharm_project_280/experiments/ D:\
+
+/tmp/pycharm_project_800
+
+wYoz31+4UU/o
